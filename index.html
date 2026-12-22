@@ -1,1 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Hernández León | Ingeniero en Informática & Soporte TI</title>
+  <meta name="description" content="Portafolio y CV de Carlos Alberto Hernández León: Ingeniería en Informática, Soporte Técnico Nivel 2, Operaciones Digitales y Desarrollo Web." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #162032;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --border: #334155;
+      --radius: 12px;
+      --max-width: 1000px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header / Hero */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #111827 0%, var(--bg) 100%);
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero-name {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-role {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .hero-summary {
+      max-width: 760px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .contact-bar span, .contact-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Navegación rápida */
+    nav {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Secciones */
+    section {
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.2rem;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Proyectos */
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background-color: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 500;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background-color: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    figure {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    figure img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    figure img:hover {
+      transform: scale(1.02);
+    }
+
+    figcaption {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    /* Experiencia */
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .job-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+    }
+
+    .job-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .job-role {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .job-date {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .job-company {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .job-list {
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .job-list li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Habilidades */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+
+    .skill-box h3 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Formación y Certificaciones */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .edu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.3rem;
+    }
+
+    .edu-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-card .meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1 class="hero-name">Carlos Alberto Hernández León</h1>
+      <p class="hero-role">Ingeniero en Informática &nbsp;|&nbsp; Técnico en Soporte TI Nivel 2 &nbsp;|&nbsp; Analista de Operaciones Digitales</p>
+      <p class="hero-summary">
+        Más de 15 años de trayectoria en soporte técnico presencial y remoto (Nivel 2) para más de 200 usuarios corporativos y VIP, operaciones digitales, gestión administrativa, logística, tesorería y control documental en entornos de alta exigencia como Poder Judicial, BancoEstado (TCS), Deloitte, Falabella y BCI (Cobanc). Especialista en Microsoft 365, consola Kaspersky, redes LAN/WAN y optimización de procesos.
+      </p>
+
+      <div class="contact-bar">
+        <span>📍 Santiago, Chile</span>
+        <a href="mailto:chernandezcv2024@outlook.com">✉️ chernandezcv2024@outlook.com</a>
+        <a href="tel:+56983339140">📞 +56 9 8333 9140</a>
+        <!-- Reemplaza # por tus enlaces reales cuando los tengas -->
+        <a href="#" target="_blank" rel="noopener">🔗 LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener">💻 GitHub</a>
+      </div>
+
+      <nav>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#formacion">Formación y Certificaciones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+      <h2>Proyectos Destacados</h2>
+
+      <!-- SIGVA v.2.0 -->
+      <article class="project-card">
+        <div class="project-header">
+          <h3 class="project-title">SIGVA v.2.0</h3>
+          <span class="badge">Proyecto de Tesis / Plataforma Web</span>
+        </div>
+        <p class="project-desc">
+          Plataforma web orientada a municipios con áreas de medio ambiente. Permite gestionar actividades, controlar cupos y asistencia, registrar entregas de compost, administrar usuarios y generar reportes operativos.
+        </p>
+        <div class="tags">
+          <span class="tag">Gestión Municipal</span>
+          <span class="tag">Control de Asistencia</span>
+          <span class="tag">Reportes Operativos</span>
+        </div>
+        <div class="screenshots-grid">
+          <figure>
+            <img src="img/sigva-1.png" alt="Captura de pantalla 1 de SIGVA v.2.0" />
+            <figcaption>SIGVA v.2.0 – Vista principal</figcaption>
+          </figure>
+          <figure>
+            <img src="img/sigva-2.png" alt="Captura de pantalla 2 de SIGVA v.2.0" />
+            <figcaption>SIGVA v.2.0 – Módulo de gestión y reportes</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- VetManager -->
+      <article class="project-card">
+        <div class="project-header">
+          <h3 class="project-title">VetManager</h3>
+          <span class="badge">Release Candidate 1</span>
+        </div>
+        <p class="project-desc">
+          Aplicación web diseñada para médicos veterinarios que inician su consulta y clínicas sin software propio. Enfocada en la gestión operativa y preparada bajo cumplimiento de la normativa chilena de protección de datos (Ley 19.628 y Ley 21.719).
+        </p>
+        <div class="tags">
+          <span class="tag">Aplicación Web</span>
+          <span class="tag">Ley 19.628 / 21.719</span>
+          <span class="tag">Gestión Clínica</span>
+        </div>
+        <div class="screenshots-grid">
+          <figure>
+            <img src="img/vetmanager-1.png" alt="Captura de pantalla 1 de VetManager" />
+            <figcaption>VetManager – Panel principal</figcaption>
+          </figure>
+          <figure>
+            <img src="img/vetmanager-2.png" alt="Captura de pantalla 2 de VetManager" />
+            <figcaption>VetManager – Gestión de pacientes y citas</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section id="experiencia">
+      <h2>Experiencia Laboral</h2>
+      <div class="timeline">
+
+        <div class="job-card">
+          <div class="job-top">
+            <span class="job-role">Técnico de Soporte Informático Nivel 2</span>
+            <span class="job-date">sept. 2024 – ene. 2025</span>
+          </div>
+          <div class="job-company">Poder Judicial (Consultora FCOM)</div>
+          <ul class="job-list">
+            <li>Soporte técnico Nivel 2 presencial y remoto a más de 200 usuarios y VIP, asegurando la continuidad operativa.</li>
+            <li>Diagnóstico y resolución de incidencias de redes LAN/WAN, reduciendo interrupciones en un 20%.</li>
+            <li>Administración de seguridad con consola Kaspersky, masterización de equipos y migración de perfiles.</li>
+          </ul>
+        </div>
+
+        <div class="job-card">
+          <div class="job-top">
+            <span class="job-role">Analista de Operaciones Digitales</span>
+            <span class="job-date">jun. 2021 – jul. 2024</span>
+          </div>
+          <div class="job-company">TCS (Proyecto BancoEstado)</div>
+          <ul class="job-list">
+            <li>Optimización de procesos operativos digitales con hojas de cálculo avanzadas (+20% eficiencia).</li>
+            <li>Gestión de carpetas y productos financieros MIPYMES (+15% precisión en informes operativos).</li>
+            <li>Análisis y control documental crítico para cobranza judicial y custodia de documentos valorados.</li>
+          </ul>
+        </div>
+
+        <div class="job-card">
+          <div class="job-top">
+            <span class="job-role">Administrativo de Logística</span>
+            <span class="job-date">dic. 2020 – feb. 2021</span>
+          </div>
+          <div class="job-company">Falabella (Logística Inversa)</div>
+          <ul class="job-list">
+            <li>Gestión de devoluciones, reingreso de stock, coordinación de recepción/distribución y reportes diarios en Excel.</li>
+          </ul>
+        </div>
+
+        <div class="job-card">
+          <div class="job-top">
+            <span class="job-role">Administrativo de Tesorería</span>
+            <span class="job-date">ene. 2018 – jul. 2019</span>
+          </div>
+          <div class="job-company">Gimnasios Pacific</div>
+          <ul class="job-list">
+            <li>Operaciones de tesorería, control de cheques y documentos valorados, cobranza y atención a socios anuales.</li>
+          </ul>
+        </div>
+
+        <div class="job-card">
+          <div class="job-top">
+            <span class="job-role">Asistente de Finanzas y Archivo</span>
+            <span class="job-date">jul. 2015 – oct. 2017</span>
+          </div>
+          <div class="job-company">Deloitte</div>
+          <ul class="job-list">
+            <li>Control de bodegas e inventario físico documental, registro contable en sistemas internos y cumplimiento normativo.</li>
+          </ul>
+        </div>
+
+        <div class="job-card">
+          <div class="job-top">
+            <span class="job-role">Administrativo de Operaciones</span>
+            <span class="job-date">2011 – 2015</span>
+          </div>
+          <div class="job-company">Cobanc (Servicio externo para Banco BCI)</div>
+          <ul class="job-list">
+            <li>Primeras inscripciones y transferencias para leasing de Banco BCI, envío de PPU y reportes de trazabilidad.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Soporte Técnico y Sistemas</h3>
+          <p>Soporte TI Nivel 1 y 2 · Masterización de equipos · Mantenimiento preventivo/correctivo · Migración de perfiles · Respaldo y recuperación · Inventarios TI</p>
+        </div>
+        <div class="skill-box">
+          <h3>Administración y Seguridad TI</h3>
+          <p>Microsoft 365 · Administración de dominios · Consola Kaspersky · Redes LAN/WAN</p>
+        </div>
+        <div class="skill-box">
+          <h3>Análisis y Gestión Operativa</h3>
+          <p>Excel avanzado · Reportes operativos · Optimización de procesos digitales · Auditoría y custodia documental · Logística · Tesorería y cobranza</p>
+        </div>
+        <div class="skill-box">
+          <h3>Competencias e Idiomas</h3>
+          <p>Atención a usuarios VIP · Capacitación tecnológica · Cumplimiento normativo · Trabajo en equipo · Inglés básico</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section id="formacion">
+      <h2>Formación y Certificaciones</h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <h3>Ingeniería en Informática</h3>
+          <p class="meta">INACAP, Santiago &nbsp;|&nbsp; mar. 2023 – dic. 2026</p>
+        </div>
+        <div class="edu-card">
+          <h3>Certificado en Soporte Computacional</h3>
+          <p class="meta">INACAP &nbsp;|&nbsp; 2024 – actualidad</p>
+        </div>
+        <div class="edu-card">
+          <h3>Windows y Microsoft Office</h3>
+          <p class="meta">Playcomp &nbsp;|&nbsp; 2014 – actualidad</p>
+        </div>
+        <div class="edu-card">
+          <h3>AutoCAD Basics</h3>
+          <p class="meta">Comgrap &nbsp;|&nbsp; 2010 – actualidad</p>
+        </div>
+        <div class="edu-card">
+          <h3>Trabajo en Equipo</h3>
+          <p class="meta">SENCE – Centro de Capacitación Cahuala Limitada &nbsp;|&nbsp; 2007 – actualidad</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Carlos Alberto Hernández León · Santiago, Chile
+    </div>
+  </footer>
+
+</body>
+</html>
